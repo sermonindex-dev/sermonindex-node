@@ -108,7 +108,7 @@ const PUBLIC_BASE = normalizeBase(getArg('public-base', '') || process.env.BUNNY
 
 const version = String(getArg('version', '') || JSON.parse(readFileSync(join(REPO, 'package.json'), 'utf8')).version).replace(/^v/, '');
 const mode = getArg('mode', 'prompt');
-const notes = getArg('notes', `SermonIndex Node Software v${version}`);
+const notes = getArg('notes', `Sermon Downloader v${version}`);
 const SCAN_DIR = getArg('dir', join(REPO, 'src-tauri', 'target', 'release', 'bundle'));
 
 if (!/^\d+\.\d+\.\d+/.test(version)) { console.error(`Bad version "${version}". Pass --version x.y.z`); process.exit(1); }
@@ -233,7 +233,7 @@ for (const sigPath of sigFiles) {
 // share the arch-less name "<productName>.app.tar.gz"). Colliding names go under
 // app/<key>/<name>; unique names stay flat at app/<name>.
 // IMPORTANT: strip spaces/odd chars from the remote key. A space in the object
-// name ("SermonIndex Node Software.app.tar.gz") gets percent-encoded, and Bunny
+// name ("Sermon Downloader.app.tar.gz") gets percent-encoded, and Bunny
 // Storage PUT vs the pull zone resolve that encoding inconsistently → the public
 // URL 404s and the updater's download fails. A space-free key resolves identically
 // both ways. (The reliable older releases used a space-free "SermonIndex.app.tar.gz".)
@@ -428,7 +428,8 @@ async function main() {
     const missing = ORDER.filter((k) => !keys.includes(k));
     console.warn(`\n⚠  PARTIAL MANIFEST — ${missing.join(', ')} will NOT auto-update.`);
     console.warn(`   Re-run with the missing signed artifacts under --dir.`);
-    process.exitCode = 1;
+    // A Mac-only local release is partial on purpose; release.mjs sets ALLOW_PARTIAL.
+    process.exitCode = process.env.ALLOW_PARTIAL ? 0 : 1;
   } else {
     console.log(`\nAll ${ORDER.length} platforms covered.`);
   }

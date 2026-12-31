@@ -164,7 +164,7 @@ function buildIndexHtml(version, files, linkPrefix = './') {
   return `<!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SermonIndex Node Software ${version}</title>
+<title>Sermon Downloader ${version}</title>
 <style>
   :root { --olive:#5b6236; --olive2:#464b29; --gold:#b8912e; --ink:#2b2b26; --bg:#f4f1e9; --card:#fff; --muted:#7a7768; --border:#e2ddce; }
   * { box-sizing: border-box; }
@@ -187,7 +187,7 @@ function buildIndexHtml(version, files, linkPrefix = './') {
 </style></head>
 <body><div class="wrap">
   <div class="head">
-    <h1>SermonIndex — Node Software</h1>
+    <h1>Sermon Downloader</h1>
     <div class="ver">${version}</div>
     <p>Download the installer for your system.</p>
   </div>
@@ -196,7 +196,7 @@ function buildIndexHtml(version, files, linkPrefix = './') {
     <b>First launch:</b> because this is an early test build it isn't yet
     code-signed, so your system shows a one-time warning.<br>
     • <b>macOS:</b> right-click the app → Open. If it says "damaged," run once in
-    Terminal: <code>xattr -cr "/Applications/SermonIndex Node Software.app"</code><br>
+    Terminal: <code>xattr -cr "/Applications/Sermon Downloader.app"</code><br>
     • <b>Windows:</b> "More info" → "Run anyway".<br>
     • <b>Linux (AppImage):</b> <code>chmod +x</code> then run.
   </div>
@@ -228,7 +228,7 @@ function buildReleasesIndexHtml(releasesIdx) {
   return `<!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SermonIndex Node Software — All Releases</title>
+<title>Sermon Downloader — All Releases</title>
 <style>
   :root { --olive:#5b6236; --olive2:#464b29; --gold:#b8912e; --ink:#2b2b26; --bg:#f4f1e9; --card:#fff; --muted:#7a7768; --border:#e2ddce; }
   * { box-sizing: border-box; }
@@ -250,7 +250,7 @@ function buildReleasesIndexHtml(releasesIdx) {
 </style></head>
 <body><div class="wrap">
   <div class="head">
-    <h1>SermonIndex — Node Software</h1>
+    <h1>Sermon Downloader</h1>
     <div class="ver">All Releases</div>
     <p>Every published build, newest first. Pick a version to see its downloads.</p>
   </div>

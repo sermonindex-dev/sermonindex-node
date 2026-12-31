@@ -1,7 +1,7 @@
 {
   "name": "sermonindex-app",
-  "version": "0.0.344",
-  "description": "SermonIndex Node Software — Decentralized P2P Sermon Library",
+  "version": "0.0.345",
+  "description": "Sermon Downloader — download SermonIndex sermons to your computer",
   "scripts": {
     "dev": "vite",
     "build": "vite build",

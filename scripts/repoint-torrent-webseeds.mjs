@@ -186,6 +186,9 @@ for (const [id, entry] of Object.entries(entries)) {
   }
   // Same rule applied to whatever was already in the torrent.
   if (cdn && !cdn.includes('b-cdn.net') && arc) cdn = '';
+  // Video: Archive only when an Archive copy exists. sermonindex2 is the zone
+  // that was costing $50+/month in machine pulls.
+  if ((entry.name || '').toLowerCase().endsWith('.mp4') && arc) cdn = '';
   const want = [...new Set([arc, cdn].filter(Boolean))];
   if (!arc) cdnOnly++;
   if (want.length === 1 && arc) archiveOnly++;

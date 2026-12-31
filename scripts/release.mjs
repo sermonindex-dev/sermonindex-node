@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * SermonIndex Node Software — one-command LOCAL release
+ * Sermon Downloader — one-command LOCAL release
  * =====================================================
  * Automates the whole local publish flow so you never paste credentials by hand.
  * It reads secrets from scripts/release.secrets.json (GITIGNORED — copy from
@@ -61,7 +61,7 @@ if (!z4?.key) { console.error('✗ secrets.zones.sermonindex4.key is required.')
 
 const expandTilde = (p) => (p && p.startsWith('~')) ? join(homedir(), p.slice(1)) : p;
 const version = JSON.parse(readFileSync(join(REPO, 'package.json'), 'utf8')).version;
-const notes = getArg('notes', `SermonIndex Node Software v${version}`);
+const notes = getArg('notes', `Sermon Downloader v${version}`);
 // Delivery mode passed straight through to publish-update.mjs (which validates
 // it): 'prompt' (default), 'silent', or 'force'. 'force' is the break-glass
 // emergency lever — it makes the release auto-install + relaunch on every
@@ -82,6 +82,7 @@ function publishUpdate(zoneName, zone, extraArgs = []) {
     BUNNY_STORAGE_KEY: zone.key,
     BUNNY_CDN_BASE: zone.base,
     BUNNY_API_KEY: secrets.bunnyApiKey || '',   // lets publish-update self-purge the tarball + latest.json
+    ALLOW_PARTIAL: has('all-platforms') ? '' : '1',   // a local Mac build is Mac-only on purpose
   });
 }
 
@@ -115,7 +116,7 @@ if (has('all-platforms') || has('ci')) {
   process.exit(0);
 }
 
-console.log(`\n=== Releasing SermonIndex Node Software v${version}  (mode=${mode}${DRY ? ', DRY-RUN' : ''}) ===`);
+console.log(`\n=== Releasing Sermon Downloader v${version}  (mode=${mode}${DRY ? ', DRY-RUN' : ''}) ===`);
 
 // 1 + 2. Build (signed) unless skipping
 if (!has('skip-build')) {
